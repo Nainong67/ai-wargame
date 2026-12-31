@@ -1,0 +1,67 @@
+{
+  "_说明": [
+    "密钥只在这个文件里，网页拿不到。",
+    "",
+    "模型版本：网页上可以分别给攻方、守方、裁判选。三个都支持：",
+    "  deepseek-chat        默认。不思考，快，便宜，演起戏来最顺",
+    "  deepseek-flash       也是不思考的那档（实测它其实会思考，见下）",
+    "  deepseek-v4-pro      更贵更慢，但嘴皮子最利索，想看好戏可以给攻方用这个",
+    "说明：实测 deepseek-flash 和 deepseek-reasoner 都是思考型模型，额度小的时候",
+    "正文会被思考吃光。所以默认用 deepseek-chat，并且统一带上了关思考的参数。",
+    "",
+    "下面这些是「开一局」时的默认值，网页上都能改。",
+    "预算可以填得很离谱：200万亿 就写 200000000000000（别数错零）。",
+    "",
+    "survive_rounds：守方撑过几轮算它赢。",
+    "damage_limit：攻方把守方的累计破坏值打到多少算攻方赢。"
+  ],
+
+  "api_base": "https://api.deepseek.com",
+  "thinking_off": true,
+  "proxy": "",
+
+  "models": [
+    { "id": "deepseek-chat", "label": "Chat 版（默认）" },
+    { "id": "deepseek-flash", "label": "Flash 版" },
+    { "id": "deepseek-v4-pro", "label": "Pro 版（最贵最会说话）" }
+  ],
+
+  "default_model": "deepseek-chat",
+  "temperature": 1.1,
+  "max_tokens": 420,
+
+  "defaults": {
+    "attack_model": "deepseek-chat",
+    "defend_model": "deepseek-chat",
+    "judge_model": "deepseek-chat",
+    "attack_budget": 200000000000000,
+    "defend_budget": 10,
+    "survive_rounds": 5,
+    "damage_limit": 100
+  },
+
+  "presets": [
+    { "name": "老叟戏顽童", "attack_budget": 200000000000000, "defend_budget": 10,
+      "note": "200万亿打 10 块" },
+    { "name": "反过来了", "attack_budget": 10, "defend_budget": 200000000000000,
+      "note": "10 块去攻打 200万亿，更惨" },
+    { "name": "势均力敌", "attack_budget": 1000000, "defend_budget": 1000000,
+      "note": "双方各 100 万，正经打一场" },
+    { "name": "穷人互殴", "attack_budget": 7, "defend_budget": 3,
+      "note": "7 块对 3 块，比谁更穷" },
+    { "name": "土豪互殴", "attack_budget": 300000000000000,
+      "defend_budget": 200000000000000,
+      "note": "两边都是天文数字" }
+  ],
+
+  "players": [
+    { "name": "选手一", "key": "sk-00000000000000000000000000000000" },
+    { "name": "选手二", "key": "sk-00000000000000000000000000000000" },
+    { "name": "选手三", "key": "sk-00000000000000000000000000000000" },
+    { "name": "选手四", "key": "sk-00000000000000000000000000000000" }
+  ],
+
+  "attack": { "name": "红方·进攻", "player": 0 },
+  "defend": { "name": "蓝方·防守", "player": 1 },
+  "judge": { "name": "导演部·裁判", "player": 2 }
+}

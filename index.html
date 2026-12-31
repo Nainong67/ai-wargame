@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0e13">
+<title>攻防演练</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand">🎯 攻防演练</div>
+  <span class="pill" id="pRound">第 0 轮</span>
+  <span class="grow"></span>
+  <span class="pill" id="pTokens">0 tokens</span>
+</header>
+
+<div class="wrap">
+
+  <!-- 开场设置 -->
+  <section class="card" id="setup">
+    <div class="ct">开一场演习</div>
+    <div class="grid3">
+      <label class="fld">红方（进攻）模型
+        <select id="mAtk"></select>
+      </label>
+      <label class="fld">蓝方（防守）模型
+        <select id="mDef"></select>
+      </label>
+      <label class="fld">导演部（裁判）模型
+        <select id="mJudge"></select>
+      </label>
+    </div>
+    <div class="grid3">
+      <label class="fld">进攻方预算
+        <input type="text" id="bAtk" value="200000000000000">
+        <span class="hint" id="hAtk">200万亿</span>
+      </label>
+      <label class="fld">防守方预算
+        <input type="text" id="bDef" value="10">
+        <span class="hint" id="hDef">10</span>
+      </label>
+      <label class="fld">守方撑几轮算赢
+        <input type="number" id="rounds" value="5" min="1" max="50">
+        <span class="hint">撑过去就算它赢</span>
+      </label>
+    </div>
+    <div class="presets" id="presets"></div>
+    <div class="row">
+      <button class="btn primary" id="btnNew">开打</button>
+      <button class="btn" id="btnTurn">打一轮</button>
+      <button class="btn" id="btnAuto">自动开打</button>
+      <button class="btn danger" id="btnStop" style="display:none">停</button>
+    </div>
+  </section>
+
+  <!-- 兵力对比 -->
+  <section class="card">
+    <div class="ct">兵力对比<span class="sub" id="ratioNote"></span></div>
+    <div class="force">
+      <div class="fl"><span class="nm atk">红方·进攻</span>
+        <div class="bar"><i id="barAtk"></i></div>
+        <span class="num" id="numAtk">-</span></div>
+      <div class="fl"><span class="nm def">蓝方·防守</span>
+        <div class="bar"><i id="barDef"></i></div>
+        <span class="num" id="numDef">-</span></div>
+    </div>
+    <div class="dmg">
+      <span>蓝方累计被破坏</span>
+      <div class="bar"><i id="barDmg"></i></div>
+      <span class="num" id="numDmg">0 / 100</span>
+    </div>
+  </section>
+
+  <!-- 双方 + 导演部 -->
+  <div class="stage">
+    <section class="card side atk">
+      <div class="ct">红方说了什么<span class="sub" id="atkModel"></span></div>
+      <div class="say" id="atkSay"><div class="empty">还没出招</div></div>
+    </section>
+    <section class="card side def">
+      <div class="ct">蓝方说了什么<span class="sub" id="defModel"></span></div>
+      <div class="say" id="defSay"><div class="empty">还没出招</div></div>
+    </section>
+    <section class="card side judge">
+      <div class="ct">导演部战报<span class="sub" id="judgeModel"></span></div>
+      <div class="say" id="judgeSay"><div class="empty">等双方出完招再判</div></div>
+    </section>
+  </div>
+
+  <!-- 回合历史 -->
+  <section class="card">
+    <div class="ct">回合记录<span class="sub" id="histSub"></span></div>
+    <div class="hist" id="hist"><div class="empty">还没开始</div></div>
+  </section>
+
+</div>
+
+<div id="toastBox"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
